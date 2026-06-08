@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"></head>
+<body style="background:#161616; padding:20px;">
+<script type="module" src="dist/htd-zone-card.js"></script>
+<script>
+  customElements.whenDefined('htd-zone-card').then(() => {
+    const card = document.createElement('htd-zone-card');
+
+    /* ===== SCENARIO 1: Powered ON (default) ===== */
+    card.setConfig({ zone: 'media_player.htd_lync_zone_1' });
+    card.hass = {
+      states: {
+        'media_player.htd_lync_zone_1': {
+          state: 'on',
+          attributes: {
+            friendly_name: 'Living Room',
+            volume_level: 0.533,
+            is_volume_muted: false,
+            source: 'Sonos Amp',
+            source_list: ['Sonos Amp', 'TV', 'Turntable', 'Aux'],
+          },
+        },
+        'number.htd_lync_zone_1_bass':    { state: '3' },
+        'number.htd_lync_zone_1_treble':  { state: '-1' },
+        'number.htd_lync_zone_1_balance': { state: '0' },
+        'switch.htd_lync_zone_1_dnd':     { state: 'off' },
+      },
+      callService: (domain, service, data) =>
+        console.log('callService', domain, service, data),
+    };
+
+    /* ===== SCENARIO 2: Powered OFF =====
+    card.setConfig({ zone: 'media_player.htd_lync_zone_1' });
+    card.hass = {
+      states: {
+        'media_player.htd_lync_zone_1': {
+          state: 'off',
+          attributes: {
+            friendly_name: 'Living Room',
+            volume_level: 0.533,
+            is_volume_muted: false,
+            source: 'Sonos Amp',
+            source_list: ['Sonos Amp', 'TV', 'Turntable', 'Aux'],
+          },
+        },
+        'number.htd_lync_zone_1_bass':    { state: '3' },
+        'number.htd_lync_zone_1_treble':  { state: '-1' },
+        'number.htd_lync_zone_1_balance': { state: '0' },
+        'switch.htd_lync_zone_1_dnd':     { state: 'off' },
+      },
+      callService: (domain, service, data) =>
+        console.log('callService', domain, service, data),
+    };
+    */
+
+    /* ===== SCENARIO 3: Missing entities (show_disabled: true) =====
+    card.setConfig({
+      zone: 'media_player.htd_lync_zone_1',
+      show_disabled: true
+    });
+    card.hass = {
+      states: {
+        'media_player.htd_lync_zone_1': {
+          state: 'on',
+          attributes: {
+            friendly_name: 'Living Room',
+            volume_level: 0.533,
+            is_volume_muted: false,
+            source: 'Sonos Amp',
+            source_list: ['Sonos Amp', 'TV', 'Turntable', 'Aux'],
+          },
+        },
+        'number.htd_lync_zone_1_bass':    { state: '3' },
+        // treble entity removed
+        // balance entity removed
+        // dnd entity removed
+      },
+      callService: (domain, service, data) =>
+        console.log('callService', domain, service, data),
+    };
+    */
+
+    document.body.appendChild(card);
+  });
+</script>
+</body>
+</html>
