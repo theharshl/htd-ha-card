@@ -86,6 +86,10 @@ export const cardStyles = css`
     line-height: 1;
   }
 
+  .power-btn ha-icon {
+    --mdc-icon-size: 14px;
+  }
+
   .power-btn.active {
     color: #4a8fff;
     border-color: #4a8fff;

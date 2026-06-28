@@ -135,7 +135,7 @@ class HtdZoneCard extends LitElement {
               ` : showDisabled ? html`<button class="pill dnd-pill" disabled>DND</button>` : ''}
 
               <button class="power-btn ${powered ? 'active' : ''}"
-                @click=${this._togglePower}>⏻</button>
+                @click=${this._togglePower}><ha-icon icon="mdi:power"></ha-icon></button>
             </div>
           </div>
 

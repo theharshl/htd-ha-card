@@ -635,6 +635,10 @@ var cardStyles = i`
     line-height: 1;
   }
 
+  .power-btn ha-icon {
+    --mdc-icon-size: 14px;
+  }
+
   .power-btn.active {
     color: #4a8fff;
     border-color: #4a8fff;
@@ -1013,7 +1017,7 @@ var HtdZoneCard = class extends i4 {
               ` : showDisabled ? b2`<button class="pill dnd-pill" disabled>DND</button>` : ""}
 
               <button class="power-btn ${powered ? "active" : ""}"
-                @click=${this._togglePower}>⏻</button>
+                @click=${this._togglePower}><ha-icon icon="mdi:power"></ha-icon></button>
             </div>
           </div>
 
